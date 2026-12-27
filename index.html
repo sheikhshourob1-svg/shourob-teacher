@@ -3,425 +3,1058 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shourob Teacher</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shourob Sir</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f2f3f6;color:#202638;font-family:Arial,sans-serif}
-header{background:#111827;color:white;padding:20px}
-header h1{color:#e6bd63;margin:0}
-header small{color:#ddd}
-main{max-width:950px;margin:auto;padding:14px}
-nav{display:flex;gap:7px;overflow-x:auto;padding:10px 0}
-nav button{white-space:nowrap;background:#273449}
-nav button.active{background:#b58b39}
-.card{background:white;padding:16px;margin:12px 0;border-radius:12px;box-shadow:0 2px 8px #0001}
-h2{font-size:19px;margin-top:0}
-input,select,textarea,button{font-size:15px;padding:11px;border:1px solid #d5d9e0;border-radius:7px;margin:4px 0}
-input,select,textarea{width:100%;background:white}
-button{background:#17243a;color:white;border:0;cursor:pointer}
-.gold{background:#b58b39}
-.red{background:#a83232}
-.green{background:#18734b}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.stat{background:#17243a;color:white;padding:15px;border-radius:10px}
-.stat b{display:block;font-size:24px;color:#e6bd63;margin-top:7px}
-.row{display:flex;gap:7px;flex-wrap:wrap}
-.row>*{flex:1}
-.item{padding:12px 0;border-bottom:1px solid #eee}
-small{color:#697386}
-.hidden{display:none}
-footer{text-align:center;padding:20px;color:#687386}
-@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
-@media print{header,nav,.no-print,button{display:none!important}body{background:white}.card{box-shadow:none}}
+body{
+ margin:0;
+ font-family:Arial,"Noto Sans Bengali",sans-serif;
+ background:#f3f4f6;
+ color:#222;
+}
+header{
+ background:#111827;
+ color:#fff;
+ padding:17px 12px;
+ text-align:center;
+}
+header h2{margin:0;font-size:23px}
+header small{color:#fbbf24}
+nav{
+ display:flex;
+ overflow-x:auto;
+ background:#1f2937;
+ padding:7px;
+ gap:6px;
+}
+nav button{
+ border:0;
+ padding:10px 13px;
+ border-radius:7px;
+ background:#374151;
+ color:white;
+ white-space:nowrap;
+}
+nav button:active{background:#d4a017}
+main{padding:12px;max-width:1000px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+.card{
+ background:white;
+ padding:14px;
+ border-radius:10px;
+ margin-bottom:12px;
+ box-shadow:0 2px 7px #00000012;
+}
+h3{margin-top:5px;color:#111827}
+input,select,textarea{
+ width:100%;
+ padding:11px;
+ margin:6px 0 12px;
+ border:1px solid #ccc;
+ border-radius:7px;
+ font-size:15px;
+ background:white;
+}
+textarea{min-height:75px}
+.btn{
+ background:#111827;
+ color:white;
+ border:0;
+ padding:11px 15px;
+ border-radius:7px;
+ margin:4px 2px;
+}
+.btn.gold{background:#b8860b}
+.btn.red{background:#dc2626}
+.btn.green{background:#15803d}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid #ddd;padding:8px;text-align:left}
+th{background:#f3f4f6}
+.table-wrap{overflow-x:auto}
+.stat-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+}
+.stat{
+ background:#fff;
+ padding:15px;
+ border-radius:9px;
+ border-left:4px solid #b8860b;
+}
+.stat strong{display:block;font-size:22px;margin-top:7px}
+.item{
+ background:#f9fafb;
+ border:1px solid #eee;
+ padding:10px;
+ margin:7px 0;
+ border-radius:7px;
+}
+footer{
+ text-align:center;
+ padding:18px;
+ color:#666;
+ font-size:12px;
+}
+.hidden{display:none!important}
+@media(min-width:700px){
+ .stat-grid{grid-template-columns:repeat(4,1fr)}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>Shourob Teacher</h1>
-<small>Teacher Management System</small><br>
-<small>Developed by S S A Shourob</small>
+ <h2>Shourob Sir</h2>
+ <small>Developed by S S A Shourob</small>
 </header>
 
-<main>
-<nav class="no-print">
-<button class="active" onclick="showPage('home',this)">ড্যাশবোর্ড</button>
-<button onclick="showPage('students',this)">শিক্ষার্থী</button>
-<button onclick="showPage('attendance',this)">উপস্থিতি</button>
-<button onclick="showPage('fees',this)">বেতন</button>
-<button onclick="showPage('accounts',this)">হিসাব</button>
-<button onclick="showPage('reports',this)">রিপোর্ট</button>
-<button onclick="showPage('settings',this)">সেটিংস</button>
+<nav>
+ <button onclick="showPage('dashboard')">ড্যাশবোর্ড</button>
+ <button onclick="showPage('students')">শিক্ষার্থী</button>
+ <button onclick="showPage('teachers')">শিক্ষক</button>
+ <button onclick="showPage('classes')">ক্লাস ও বিষয়</button>
+ <button onclick="showPage('attendance')">উপস্থিতি</button>
+ <button onclick="showPage('fees')">বেতন</button>
+ <button onclick="showPage('homework')">হোমওয়ার্ক</button>
+ <button onclick="showPage('exams')">পরীক্ষা</button>
+ <button onclick="showPage('reports')">রিপোর্ট</button>
+ <button onclick="showPage('settings')">সেটিংস</button>
 </nav>
 
-<section id="home">
-<div class="grid">
-<div class="stat">মোট শিক্ষার্থী<b id="totalStudents">0</b></div>
-<div class="stat">মোট আদায়<b id="totalFees">৳0</b></div>
-<div class="stat">মোট বকেয়া<b id="totalDue">৳0</b></div>
-<div class="stat">আজ উপস্থিত<b id="todayPresent">0</b></div>
-</div>
-<div class="card">
-<h2>আজকের সংক্ষিপ্ত হিসাব</h2>
-<div id="todaySummary"></div>
-</div>
-<div class="card">
-<h2>দ্রুত কাজ</h2>
-<div class="row no-print">
-<button class="gold" onclick="showPage('students')">শিক্ষার্থী ভর্তি</button>
-<button onclick="showPage('attendance')">উপস্থিতি নিন</button>
-<button onclick="showPage('fees')">ফি জমা</button>
-</div>
-</div>
+<main>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="page active">
+ <h3>ড্যাশবোর্ড</h3>
+ <div class="stat-grid">
+  <div class="stat">মোট শিক্ষার্থী<strong id="totalStudents">0</strong></div>
+  <div class="stat">মোট শিক্ষক<strong id="totalTeachers">0</strong></div>
+  <div class="stat">আজ উপস্থিত<strong id="todayPresent">0</strong></div>
+  <div class="stat">মোট বকেয়া<strong id="totalDue">৳0</strong></div>
+ </div>
+ <div class="card">
+  <h3>গুরুত্বপূর্ণ নোটিশ</h3>
+  <div id="reminders">কোনো নোটিশ নেই।</div>
+ </div>
 </section>
 
-<section id="students" class="hidden">
-<div class="card">
-<h2 id="studentTitle">নতুন শিক্ষার্থী ভর্তি</h2>
-<input id="sname" placeholder="শিক্ষার্থীর নাম">
-<div class="row">
-<input id="sclass" placeholder="শ্রেণি">
-<input id="sroll" placeholder="রোল">
-</div>
-<input id="sbatch" placeholder="ব্যাচের নাম">
-<input id="ssubject" placeholder="বিষয়">
-<input id="sguardian" placeholder="অভিভাবকের নাম">
-<input id="sphone" placeholder="অভিভাবকের মোবাইল">
-<label>জন্মতারিখ</label>
-<input id="sbirth" type="date">
-<label>ভর্তির তারিখ</label>
-<input id="sdate" type="date">
-<input id="sfee" type="number" min="0" placeholder="মাসিক বেতন">
-<select id="sstatus">
-<option value="Active">চলমান শিক্ষার্থী</option>
-<option value="Inactive">সাময়িক বিরতি</option>
-</select>
-<button class="gold" onclick="saveStudent()" id="studentSave">শিক্ষার্থী সংরক্ষণ</button>
-<button class="red hidden" onclick="cancelStudentEdit()" id="studentCancel">বাতিল</button>
-</div>
-<div class="card">
-<h2>শিক্ষার্থী তালিকা</h2>
-<input id="studentSearch" placeholder="নাম, শ্রেণি বা রোল দিয়ে খুঁজুন" oninput="renderStudents()">
-<div id="studentList"></div>
-</div>
+<!-- STUDENTS -->
+<section id="students" class="page">
+ <h3>শিক্ষার্থী ব্যবস্থাপনা</h3>
+ <div class="card">
+  <label>শিক্ষার্থীর নাম</label>
+  <input id="studentName" placeholder="নাম লিখুন">
+  <label>মোবাইল নম্বর</label>
+  <input id="studentPhone" placeholder="মোবাইল নম্বর">
+  <label>অভিভাবকের নম্বর</label>
+  <input id="guardianPhone" placeholder="অভিভাবকের নম্বর">
+  <label>ভর্তির তারিখ</label>
+  <input type="date" id="admissionDate">
+  <label>মাসিক বেতন</label>
+  <input type="number" id="studentFee" placeholder="টাকার পরিমাণ">
+  <label>ক্লাস / ব্যাচ</label>
+  <select id="studentClass">
+   <option value="">ক্লাস নির্বাচন করুন</option>
+  </select>
+  <button class="btn gold" onclick="addStudent()">শিক্ষার্থী যোগ করুন</button>
+ </div>
+ <div class="card">
+  <input id="studentSearch" placeholder="শিক্ষার্থী খুঁজুন..." oninput="renderStudents()">
+  <div id="studentList"></div>
+ </div>
 </section>
 
-<section id="attendance" class="hidden">
-<div class="card">
-<h2>দৈনিক উপস্থিতি</h2>
-<input type="date" id="attendanceDate">
-<div id="attendanceList"></div>
-</div>
-<div class="card">
-<h2>উপস্থিতির সারাংশ</h2>
-<div id="attendanceSummary"></div>
-</div>
+<!-- TEACHERS -->
+<section id="teachers" class="page">
+ <h3>শিক্ষক ব্যবস্থাপনা</h3>
+ <div class="card">
+  <label>শিক্ষকের নাম</label>
+  <input id="teacherName" placeholder="নাম">
+  <label>মোবাইল নম্বর</label>
+  <input id="teacherPhone" placeholder="মোবাইল">
+  <label>বিষয়</label>
+  <input id="teacherSubject" placeholder="যেমন: গণিত">
+  <label>ক্লাস / ব্যাচ</label>
+  <select id="teacherClass">
+   <option value="">ক্লাস নির্বাচন করুন</option>
+  </select>
+  <button class="btn gold" onclick="addTeacher()">শিক্ষক যোগ করুন</button>
+ </div>
+ <div class="card">
+  <div id="teacherList"></div>
+ </div>
 </section>
 
-<section id="fees" class="hidden">
-<div class="card">
-<h2>শিক্ষার্থীর বেতন জমা</h2>
-<select id="feeStudent"></select>
-<div class="row">
-<input id="feeAmount" type="number" min="1" placeholder="জমার পরিমাণ">
-<input id="feeMonth" type="month">
-</div>
-<input id="feeNote" placeholder="মন্তব্য (ঐচ্ছিক)">
-<button class="gold" onclick="saveFee()">বেতন জমা সংরক্ষণ</button>
-</div>
-<div class="card">
-<h2>বেতন আদায়ের ইতিহাস</h2>
-<div id="feeHistory"></div>
-</div>
+<!-- CLASSES -->
+<section id="classes" class="page">
+ <h3>ক্লাস ও বিষয়</h3>
+ <div class="card">
+  <label>নতুন ক্লাস / ব্যাচ</label>
+  <input id="className" placeholder="যেমন: ষষ্ঠ শ্রেণি">
+  <button class="btn gold" onclick="addClass()">ক্লাস যোগ করুন</button>
+  <hr>
+  <label>নতুন বিষয়</label>
+  <input id="subjectName" placeholder="যেমন: বাংলা">
+  <button class="btn gold" onclick="addSubject()">বিষয় যোগ করুন</button>
+ </div>
+ <div class="card">
+  <h3>ক্লাসের তালিকা</h3>
+  <div id="classList"></div>
+  <h3>বিষয়ের তালিকা</h3>
+  <div id="subjectList"></div>
+ </div>
 </section>
 
-<section id="accounts" class="hidden">
-<div class="card">
-<h2>আয় ও ব্যয়</h2>
-<select id="accountType">
-<option value="income">আয়</option>
-<option value="expense">ব্যয়</option>
-</select>
-<input id="accountAmount" type="number" min="1" placeholder="টাকার পরিমাণ">
-<input id="accountReason" placeholder="কারণ / বিবরণ">
-<input id="accountDate" type="date">
-<button class="gold" onclick="saveAccount()">হিসাব সংরক্ষণ</button>
-</div>
-<div class="card">
-<h2>হিসাবের সারাংশ</h2>
-<div id="accountSummary"></div>
-</div>
-<div class="card">
-<h2>আয়-ব্যয়ের তালিকা</h2>
-<div id="accountHistory"></div>
-</div>
+<!-- ATTENDANCE -->
+<section id="attendance" class="page">
+ <h3>শিক্ষার্থীর উপস্থিতি</h3>
+ <div class="card">
+  <label>তারিখ</label>
+  <input type="date" id="attendanceDate">
+  <label>ক্লাস / ব্যাচ</label>
+  <select id="attendanceClass">
+   <option value="">ক্লাস নির্বাচন করুন</option>
+  </select>
+  <button class="btn gold" onclick="renderAttendance()">শিক্ষার্থী দেখুন</button>
+  <div id="attendanceList"></div>
+ </div>
 </section>
 
-<section id="reports" class="hidden">
-<div class="card">
-<h2>মাসিক রিপোর্ট</h2>
-<input type="month" id="reportMonth">
-<button class="gold no-print" onclick="renderReport()">রিপোর্ট দেখুন</button>
-<button class="no-print" onclick="window.print()">প্রিন্ট / PDF</button>
-<div id="reportResult"></div>
-</div>
+<!-- FEES -->
+<section id="fees" class="page">
+ <h3>বেতন ব্যবস্থাপনা</h3>
+ <div class="card">
+  <label>বেতনের মাস</label>
+  <input type="month" id="feeMonth">
+  <button class="btn gold" onclick="generateFees()">মাসিক বেতন তৈরি করুন</button>
+  <div id="feeSummary"></div>
+ </div>
+ <div class="card">
+  <div id="feeList"></div>
+ </div>
+ <div class="card">
+  <h3>শিক্ষার্থী চলে গেলে চূড়ান্ত হিসাব</h3>
+  <label>শিক্ষার্থী নির্বাচন</label>
+  <select id="finalStudent">
+   <option value="">শিক্ষার্থী নির্বাচন করুন</option>
+  </select>
+  <label>শেষ পড়ার তারিখ</label>
+  <input type="date" id="lastStudyDate">
+  <button class="btn gold" onclick="calculateFinalFee()">হিসাব করুন</button>
+  <div id="finalFeeResult"></div>
+ </div>
 </section>
 
-<section id="settings" class="hidden">
-<div class="card">
-<h2>প্রতিষ্ঠানের তথ্য</h2>
-<input id="institute" placeholder="প্রতিষ্ঠানের নাম">
-<input id="teacher" placeholder="শিক্ষকের নাম">
-<input id="contact" placeholder="যোগাযোগ নম্বর">
-<button class="gold" onclick="saveSettings()">তথ্য সংরক্ষণ</button>
-</div>
-<div class="card">
-<h2>ডাটা নিরাপত্তা</h2>
-<p>নিয়মিত ব্যাকআপ ডাউনলোড করে রাখুন।</p>
-<button class="gold" onclick="downloadBackup()">JSON ব্যাকআপ ডাউনলোড</button>
-<button class="green" onclick="document.getElementById('restoreFile').click()">ব্যাকআপ ফিরিয়ে আনুন</button>
-<input type="file" id="restoreFile" accept=".json" hidden>
-</div>
+<!-- HOMEWORK -->
+<section id="homework" class="page">
+ <h3>হোমওয়ার্ক</h3>
+ <div class="card">
+  <label>ক্লাস / ব্যাচ</label>
+  <select id="homeworkClass">
+   <option value="">ক্লাস নির্বাচন করুন</option>
+  </select>
+  <label>তারিখ</label>
+  <input type="date" id="homeworkDate">
+  <label>বিষয়</label>
+  <input id="homeworkSubject" placeholder="বিষয়">
+  <label>হোমওয়ার্কের বিবরণ</label>
+  <textarea id="homeworkDetails" placeholder="কী পড়তে হবে লিখুন"></textarea>
+  <button class="btn gold" onclick="addHomework()">হোমওয়ার্ক যোগ করুন</button>
+ </div>
+ <div class="card">
+  <div id="homeworkList"></div>
+ </div>
 </section>
 
-<footer>
-Powered by Shourob Teacher<br>
-Developed by S S A Shourob
-</footer>
+<!-- EXAMS -->
+<section id="exams" class="page">
+ <h3>পরীক্ষা ও ফলাফল</h3>
+ <div class="card">
+  <label>পরীক্ষার নাম</label>
+  <input id="examName" placeholder="যেমন: মাসিক পরীক্ষা">
+  <label>পরীক্ষার তারিখ</label>
+  <input type="date" id="examDate">
+  <label>শিক্ষার্থী</label>
+  <select id="examStudent">
+   <option value="">শিক্ষার্থী নির্বাচন করুন</option>
+  </select>
+  <label>বিষয়</label>
+  <input id="examSubject" placeholder="বিষয়">
+  <label>প্রাপ্ত নম্বর</label>
+  <input type="number" id="examMarks">
+  <label>পূর্ণ নম্বর</label>
+  <input type="number" id="examTotal">
+  <button class="btn gold" onclick="saveExam()">ফলাফল সংরক্ষণ</button>
+ </div>
+ <div class="card">
+  <div id="examList"></div>
+ </div>
+</section>
+
+<!-- REPORTS -->
+<section id="reports" class="page">
+ <h3>রিপোর্ট</h3>
+ <div class="card">
+  <label>শিক্ষার্থী নির্বাচন</label>
+  <select id="reportStudent">
+   <option value="">শিক্ষার্থী নির্বাচন করুন</option>
+  </select>
+  <button class="btn gold" onclick="makeStudentReport()">শিক্ষার্থী রিপোর্ট তৈরি</button>
+  <div id="studentReport"></div>
+ </div>
+ <div class="card">
+  <h3>মাসিক রিপোর্ট</h3>
+  <label>মাস নির্বাচন</label>
+  <input type="month" id="reportMonth">
+  <button class="btn gold" onclick="makeMonthlyReport()">মাসিক রিপোর্ট তৈরি</button>
+  <div id="monthlyReport"></div>
+ </div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" class="page">
+ <h3>সেটিংস</h3>
+ <div class="card">
+  <label>ব্যবহারের ধরন</label>
+  <select id="appMode" onchange="changeMode()">
+   <option value="private">প্রাইভেট টিচার</option>
+   <option value="institution">স্কুল / কোচিং</option>
+  </select>
+  <label>প্রতিষ্ঠানের নাম</label>
+  <input id="institutionName" placeholder="প্রতিষ্ঠানের নাম">
+  <label>প্রধান শিক্ষকের নাম</label>
+  <input id="principalName" placeholder="নাম">
+  <button class="btn gold" onclick="saveSettings()">সেটিংস সংরক্ষণ</button>
+ </div>
+ <div class="card">
+  <h3>ডেটা ব্যাকআপ</h3>
+  <button class="btn green" onclick="exportBackup()">ব্যাকআপ ডাউনলোড</button>
+  <label>ব্যাকআপ ফাইল থেকে ডেটা ফিরিয়ে আনুন</label>
+  <input type="file" id="restoreFile" accept=".json">
+  <button class="btn gold" onclick="restoreBackup()">রিস্টোর করুন</button>
+ </div>
+</section>
+
 </main>
 
+<footer>
+ Powered by Shourob Sir<br>
+ Developed by S S A Shourob
+</footer>
+
 <script>
-const KEY="shourobTeacherData";
-let data;
-try{data=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){data={};}
-data.students=Array.isArray(data.students)?data.students:[];
-data.attendance=data.attendance||{};
-data.payments=Array.isArray(data.payments)?data.payments:[];
-data.accounts=Array.isArray(data.accounts)?data.accounts:[];
+const KEY = "shourob_sir_v1";
 
-let editId=null;
-const $=id=>document.getElementById(id);
-const today=()=>new Date().toISOString().slice(0,10);
-const monthNow=()=>today().slice(0,7);
-const money=n=>"৳"+(Number(n)||0).toLocaleString("en-US");
+let db = JSON.parse(localStorage.getItem(KEY) || "null") || {
+ students: [],
+ teachers: [],
+ classes: [],
+ subjects: [],
+ attendance: [],
+ fees: [],
+ homework: [],
+ exams: [],
+ settings: {
+  appMode: "private",
+  institutionName: "",
+  principalName: ""
+ }
+};
 
-function persist(){
- localStorage.setItem(KEY,JSON.stringify(data));
- renderAll();
+function saveDB(){
+ localStorage.setItem(KEY, JSON.stringify(db));
 }
-function safe(v){
- return String(v??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+
+function uid(){
+ return Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+}
+
+function esc(value){
+ return String(value ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
  }[c]));
 }
-function showPage(id,btn){
- document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
- $(id).classList.remove("hidden");
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- if(btn)btn.classList.add("active");
- if(id==="reports")renderReport();
+
+function money(value){
+ return "৳" + Number(value || 0).toLocaleString("en-BD");
 }
-function saveStudent(){
- let name=$("sname").value.trim();
- if(!name)return alert("শিক্ষার্থীর নাম লিখুন");
- let obj={
- name,className:$("sclass").value.trim(),
- roll:$("sroll").value.trim(),
- batch:$("sbatch").value.trim(),
- subject:$("ssubject").value.trim(),
- guardian:$("sguardian").value.trim(),
- phone:$("sphone").value.trim(),
- birth:$("sbirth").value,
- admission:$("sdate").value||today(),
- fee:Number($("sfee").value)||0,
- status:$("sstatus").value
- };
- if(editId!==null){
- let old=data.students.find(s=>s.id===editId);
- if(old)Object.assign(old,obj);
- }else{
- obj.id=Date.now();
- data.students.push(obj);
+
+function today(){
+ return new Date().toISOString().slice(0,10);
+}
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+ const page = document.getElementById(id);
+ if(page) page.classList.add("active");
+ refreshAll();
+}
+
+function changeMode(){
+ applyMode();
+}
+
+function applyMode(){
+ const mode = document.getElementById("appMode").value;
+ const principal = document.getElementById("principalName");
+ if(principal){
+  principal.parentElement.style.display = mode === "institution" ? "block" : "none";
  }
- clearStudentForm();
- persist();
- alert("শিক্ষার্থীর তথ্য সংরক্ষণ হয়েছে");
 }
-function clearStudentForm(){
- ["sname","sclass","sroll","sbatch","ssubject","sguardian","sphone","sbirth","sfee"].forEach(x=>$(x).value="");
- $("sdate").value=today();
- $("sstatus").value="Active";
- editId=null;
- $("studentTitle").textContent="নতুন শিক্ষার্থী ভর্তি";
- $("studentSave").textContent="শিক্ষার্থী সংরক্ষণ";
- $("studentCancel").classList.add("hidden");
-}
-function cancelStudentEdit(){clearStudentForm();}
-function editStudent(id){
- let s=data.students.find(x=>x.id===id);
- if(!s)return;
- editId=id;
- $("studentTitle").textContent="শিক্ষার্থীর তথ্য পরিবর্তন";
- $("studentSave").textContent="পরিবর্তন সংরক্ষণ";
- $("studentCancel").classList.remove("hidden");
- let fields={sname:s.name,sclass:s.className,sroll:s.roll,sbatch:s.batch,ssubject:s.subject,sguardian:s.guardian,sphone:s.phone,sbirth:s.birth,sdate:s.admission,sfee:s.fee,sstatus:s.status};
- Object.entries(fields).forEach(([k,v])=>$(k).value=v??"");
- window.scrollTo(0,0);
-}
-function deleteStudent(id){
- if(!confirm("শিক্ষার্থী বাদ দিতে চান?"))return;
- data.students=data.students.filter(s=>s.id!==id);
- persist();
-}
-function renderStudents(){
- let q=$("studentSearch").value.toLowerCase();
- let list=data.students.filter(s=>
- [s.name,s.className,s.roll,s.batch].join(" ").toLowerCase().includes(q)
- );
- $("studentList").innerHTML=list.map(s=>`
- <div class="item">
- <b>${safe(s.name)}</b> — ${safe(s.status)}
- <br><small>শ্রেণি: ${safe(s.className)} | রোল: ${safe(s.roll)} | ব্যাচ: ${safe(s.batch)}</small>
- <br><small>বিষয়: ${safe(s.subject)} | ভর্তি: ${safe(s.admission||"-")}</small>
- <br><small>অভিভাবক: ${safe(s.guardian)} | ${safe(s.phone)}</small>
- <br><small>মাসিক বেতন: ${money(s.fee)}</small>
- <div class="row no-print">
- <button class="gold" onclick="editStudent(${s.id})">সম্পাদনা</button>
- <button class="red" onclick="deleteStudent(${s.id})">বাদ দিন</button>
- </div></div>`).join("")||"কোনো শিক্ষার্থী নেই";
-}
-function renderAttendance(){
- let date=$("attendanceDate").value;
- let active=data.students.filter(s=>s.status==="Active");
- $("attendanceList").innerHTML=active.map(s=>{
- let status=(data.attendance[date]||{})[s.id]||"";
- return `<div class="item"><b>${safe(s.name)}</b>
- <div class="row no-print">
- <button class="green" onclick="mark(${s.id},'উপস্থিত')">উপস্থিত</button>
- <button class="red" onclick="mark(${s.id},'অনুপস্থিত')">অনুপস্থিত</button>
- <button onclick="mark(${s.id},'ছুটি')">ছুটি</button>
- </div><small>অবস্থা: ${safe(status||"দেওয়া হয়নি")}</small></div>`;
- }).join("")||"কোনো চলমান শিক্ষার্থী নেই";
- let a=Object.values(data.attendance[date]||{});
- $("attendanceSummary").textContent="উপস্থিত: "+a.filter(x=>x==="উপস্থিত").length+" | অনুপস্থিত: "+a.filter(x=>x==="অনুপস্থিত").length+" | ছুটি: "+a.filter(x=>x==="ছুটি").length;
-}
-function mark(id,status){
- let d=$("attendanceDate").value;
- data.attendance[d]=data.attendance[d]||{};
- data.attendance[d][id]=status;
- persist();
-}
-function renderFeeOptions(){
- $("feeStudent").innerHTML='<option value="">শিক্ষার্থী নির্বাচন</option>'+
- data.students.map(s=>`<option value="${s.id}">${safe(s.name)}</option>`).join("");
-}
-function saveFee(){
- let id=Number($("feeStudent").value),amount=Number($("feeAmount").value);
- if(!id||amount<=0)return alert("শিক্ষার্থী ও টাকার পরিমাণ দিন");
- data.payments.push({id,amount,month:$("feeMonth").value||monthNow(),date:today(),note:$("feeNote").value});
- $("feeAmount").value="";$("feeNote").value="";
- persist();
- alert("বেতন জমা হয়েছে");
-}
-function renderFees(){
- $("feeHistory").innerHTML=data.payments.slice().reverse().map(p=>{
- let s=data.students.find(x=>x.id===p.id);
- return `<div class="item">${safe(s?s.name:"বাদ দেওয়া শিক্ষার্থী")} — ${money(p.amount)}<br><small>মাস: ${safe(p.month)} | জমা: ${safe(p.date)} | ${safe(p.note)}</small></div>`;
- }).join("")||"কোনো জমা নেই";
-}
-function saveAccount(){
- let amount=Number($("accountAmount").value);
- if(amount<=0||!$("accountReason").value.trim())return alert("টাকার পরিমাণ ও বিবরণ দিন");
- data.accounts.push({type:$("accountType").value,amount,reason:$("accountReason").value,date:$("accountDate").value||today()});
- $("accountAmount").value="";$("accountReason").value="";
- persist();
-}
-function renderAccounts(){
- let income=data.accounts.filter(x=>x.type==="income").reduce((a,x)=>a+x.amount,0);
- let expense=data.accounts.filter(x=>x.type==="expense").reduce((a,x)=>a+x.amount,0);
- $("accountSummary").innerHTML="মোট আয়: "+money(income)+"<br>মোট ব্যয়: "+money(expense)+"<br>নিট: "+money(income-expense);
- $("accountHistory").innerHTML=data.accounts.slice().reverse().map(x=>
- `<div class="item">${x.type==="income"?"আয়":"ব্যয়"} — ${money(x.amount)}<br><small>${safe(x.reason)} | ${safe(x.date)}</small></div>`
- ).join("")||"কোনো হিসাব নেই";
-}
-function totals(){
- let paid=data.payments.reduce((a,p)=>a+(Number(p.amount)||0),0);
- let due=data.students.reduce((a,s)=>{
- let collected=data.payments.filter(p=>p.id===s.id).reduce((b,p)=>b+p.amount,0);
- return a+Math.max(0,(Number(s.fee)||0)-collected);
- },0);
- $("totalStudents").textContent=data.students.length;
- $("totalFees").textContent=money(paid);
- $("totalDue").textContent=money(due);
- let a=Object.values(data.attendance[today()]||{});
- $("todayPresent").textContent=a.filter(x=>x==="উপস্থিত").length;
- $("todaySummary").textContent="আজকের উপস্থিতি: "+a.filter(x=>x==="উপস্থিত").length+" | অনুপস্থিত: "+a.filter(x=>x==="অনুপস্থিত").length+" | ছুটি: "+a.filter(x=>x==="ছুটি").length;
-}
-function renderReport(){
- let m=$("reportMonth").value||monthNow();
- let ps=data.payments.filter(p=>p.month===m);
- let total=ps.reduce((a,p)=>a+p.amount,0);
- let present=0,absent=0,leave=0;
- Object.entries(data.attendance).filter(([d])=>d.startsWith(m)).forEach(([d,records])=>{
- Object.values(records).forEach(v=>{
- if(v==="উপস্থিত")present++;
- if(v==="অনুপস্থিত")absent++;
- if(v==="ছুটি")leave++;
- });
- });
- $("reportResult").innerHTML=`
- <h2>${safe(data.settings?.institute||"Shourob Teacher")}</h2>
- <p>মাস: ${safe(m)}</p>
- <p>শিক্ষার্থী: ${data.students.length}</p>
- <p>মোট বেতন আদায়: ${money(total)}</p>
- <p>উপস্থিতির রেকর্ড: ${present}</p>
- <p>অনুপস্থিতির রেকর্ড: ${absent}</p>
- <p>ছুটির রেকর্ড: ${leave}</p>
- <hr><h3>ফি জমার বিবরণ</h3>
- ${ps.map(p=>{
- let s=data.students.find(x=>x.id===p.id);
- return `<p>${safe(s?s.name:"বাদ দেওয়া শিক্ষার্থী")} — ${money(p.amount)} — ${safe(p.date)}</p>`;
- }).join("")||"এই মাসে কোনো ফি জমা নেই"}
- <hr><small>Powered by Shourob Teacher | Developed by S S A Shourob</small>`;
-}
+
 function saveSettings(){
- data.settings={institute:$("institute").value,teacher:$("teacher").value,contact:$("contact").value};
- persist();
- alert("তথ্য সংরক্ষণ হয়েছে");
+ db.settings.appMode = document.getElementById("appMode").value;
+ db.settings.institutionName = document.getElementById("institutionName").value.trim();
+ db.settings.principalName = document.getElementById("principalName").value.trim();
+ saveDB();
+ applyMode();
+ alert("সেটিংস সংরক্ষণ হয়েছে।");
 }
-function downloadBackup(){
- let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
- let a=document.createElement("a");
- a.href=URL.createObjectURL(blob);
- a.download="Shourob-Teacher-Backup.json";
+
+function loadSettings(){
+ document.getElementById("appMode").value = db.settings.appMode || "private";
+ document.getElementById("institutionName").value = db.settings.institutionName || "";
+ document.getElementById("principalName").value = db.settings.principalName || "";
+ applyMode();
+}
+
+function addStudent(){
+ const name = document.getElementById("studentName").value.trim();
+ const date = document.getElementById("admissionDate").value;
+ const fee = Number(document.getElementById("studentFee").value);
+
+ if(!name || !date || fee < 0 || !Number.isFinite(fee)){
+  alert("শিক্ষার্থীর নাম, ভর্তির তারিখ ও সঠিক বেতন দিন।");
+  return;
+ }
+
+ db.students.push({
+  id:uid(),
+  name,
+  phone:document.getElementById("studentPhone").value.trim(),
+  guardian:document.getElementById("guardianPhone").value.trim(),
+  admissionDate:date,
+  fee,
+  className:document.getElementById("studentClass").value,
+  active:true
+ });
+
+ saveDB();
+ ["studentName","studentPhone","guardianPhone","studentFee"].forEach(id=>{
+  document.getElementById(id).value="";
+ });
+ renderStudents();
+ refreshAll();
+ alert("শিক্ষার্থী যোগ হয়েছে।");
+}
+
+function renderStudents(){
+ const search = document.getElementById("studentSearch").value.toLowerCase();
+ const list = db.students.filter(s =>
+  s.name.toLowerCase().includes(search) ||
+  (s.phone || "").includes(search)
+ );
+
+ document.getElementById("studentList").innerHTML = list.map(s=>`
+  <div class="item">
+   <b>${esc(s.name)}</b><br>
+   মোবাইল: ${esc(s.phone || "-")}<br>
+   ক্লাস: ${esc(s.className || "-")}<br>
+   মাসিক বেতন: ${money(s.fee)}<br>
+   অবস্থা: ${s.active ? "চলমান" : "বন্ধ"}<br>
+   <button class="btn red" onclick="deleteStudent('${s.id}')">মুছে ফেলুন</button>
+  </div>
+ `).join("") || "কোনো শিক্ষার্থী পাওয়া যায়নি।";
+}
+
+function deleteStudent(id){
+ if(!confirm("এই শিক্ষার্থী মুছে ফেলবেন?")) return;
+ db.students = db.students.filter(s=>s.id!==id);
+ saveDB();
+ refreshAll();
+}
+
+function addTeacher(){
+ const name = document.getElementById("teacherName").value.trim();
+ if(!name){
+  alert("শিক্ষকের নাম লিখুন।");
+  return;
+ }
+
+ db.teachers.push({
+  id:uid(),
+  name,
+  phone:document.getElementById("teacherPhone").value.trim(),
+  subject:document.getElementById("teacherSubject").value.trim(),
+  className:document.getElementById("teacherClass").value
+ });
+
+ saveDB();
+ ["teacherName","teacherPhone","teacherSubject"].forEach(id=>{
+  document.getElementById(id).value="";
+ });
+ renderTeachers();
+ refreshAll();
+ alert("শিক্ষক যোগ হয়েছে।");
+}
+
+function renderTeachers(){
+ document.getElementById("teacherList").innerHTML = db.teachers.map(t=>`
+  <div class="item">
+   <b>${esc(t.name)}</b><br>
+   মোবাইল: ${esc(t.phone || "-")}<br>
+   বিষয়: ${esc(t.subject || "-")}<br>
+   ক্লাস: ${esc(t.className || "-")}<br>
+   <button class="btn red" onclick="deleteTeacher('${t.id}')">মুছে ফেলুন</button>
+  </div>
+ `).join("") || "কোনো শিক্ষক যোগ করা হয়নি।";
+}
+
+function deleteTeacher(id){
+ if(!confirm("শিক্ষক মুছে ফেলবেন?")) return;
+ db.teachers = db.teachers.filter(t=>t.id!==id);
+ saveDB();
+ refreshAll();
+}
+
+function addClass(){
+ const name = document.getElementById("className").value.trim();
+ if(!name) return alert("ক্লাসের নাম লিখুন।");
+ if(db.classes.includes(name)) return alert("এই ক্লাস আগে থেকেই আছে।");
+ db.classes.push(name);
+ document.getElementById("className").value="";
+ saveDB();
+ renderLists();
+ refreshAll();
+}
+
+function addSubject(){
+ const name = document.getElementById("subjectName").value.trim();
+ if(!name) return alert("বিষয়ের নাম লিখুন।");
+ if(db.subjects.includes(name)) return alert("এই বিষয় আগে থেকেই আছে।");
+ db.subjects.push(name);
+ document.getElementById("subjectName").value="";
+ saveDB();
+ renderLists();
+}
+
+function renderLists(){
+ document.getElementById("classList").innerHTML = db.classes.map(c=>
+  `<div class="item">${esc(c)}</div>`
+ ).join("") || "কোনো ক্লাস নেই।";
+
+ document.getElementById("subjectList").innerHTML = db.subjects.map(s=>
+  `<div class="item">${esc(s)}</div>`
+ ).join("") || "কোনো বিষয় নেই।";
+
+ ["studentClass","teacherClass","attendanceClass","homeworkClass"].forEach(id=>{
+  const el = document.getElementById(id);
+  const old = el.value;
+  el.innerHTML = '<option value="">ক্লাস নির্বাচন করুন</option>' +
+   db.classes.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
+  if(db.classes.includes(old)) el.value=old;
+ });
+}
+
+function renderAttendance(){
+ const date = document.getElementById("attendanceDate").value;
+ const cls = document.getElementById("attendanceClass").value;
+ if(!date || !cls) return alert("তারিখ ও ক্লাস নির্বাচন করুন।");
+
+ const students = db.students.filter(s=>s.active && s.className===cls);
+ const old = db.attendance.filter(a=>a.date===date);
+
+ document.getElementById("attendanceList").innerHTML = students.map(s=>{
+  const record = old.find(a=>a.studentId===s.id);
+  const status = record ? record.status : "present";
+  return `
+   <div class="item">
+    <b>${esc(s.name)}</b>
+    <select id="att_${s.id}">
+     <option value="present" ${status==="present"?"selected":""}>উপস্থিত</option>
+     <option value="absent" ${status==="absent"?"selected":""}>অনুপস্থিত</option>
+     <option value="late" ${status==="late"?"selected":""}>দেরি</option>
+    </select>
+   </div>
+  `;
+ }).join("") || "এই ক্লাসে কোনো শিক্ষার্থী নেই।";
+
+ if(students.length){
+  document.getElementById("attendanceList").innerHTML +=
+   '<button class="btn gold" onclick="saveAttendance()">উপস্থিতি সংরক্ষণ</button>';
+ }
+}
+
+function saveAttendance(){
+ const date = document.getElementById("attendanceDate").value;
+ const cls = document.getElementById("attendanceClass").value;
+ if(!date || !cls) return alert("তারিখ ও ক্লাস নির্বাচন করুন।");
+
+ const students = db.students.filter(s=>s.active && s.className===cls);
+
+ db.attendance = db.attendance.filter(a=>
+  !(a.date===date && a.className===cls)
+ );
+
+ students.forEach(s=>{
+  const el = document.getElementById("att_"+s.id);
+  if(el){
+   db.attendance.push({
+    id:uid(),
+    studentId:s.id,
+    studentName:s.name,
+    className:cls,
+    date,
+    status:el.value
+   });
+  }
+ });
+
+ saveDB();
+ refreshAll();
+ alert("উপস্থিতি সংরক্ষণ হয়েছে।");
+  }function monthDays(month){
+ const [y,m] = month.split("-").map(Number);
+ return new Date(y,m,0).getDate();
+}
+
+function generateFees(){
+ const month = document.getElementById("feeMonth").value;
+ if(!month) return alert("বেতনের মাস নির্বাচন করুন।");
+
+ let added = 0;
+ db.students.filter(s=>s.active).forEach(s=>{
+  const exists = db.fees.some(f=>f.studentId===s.id && f.month===month);
+  if(!exists){
+   db.fees.push({
+    id:uid(),
+    studentId:s.id,
+    studentName:s.name,
+    month,
+    amount:Number(s.fee),
+    paid:0
+   });
+   added++;
+  }
+ });
+
+ saveDB();
+ renderFees();
+ refreshAll();
+ alert(added+" জনের বেতন তৈরি হয়েছে।");
+}
+
+function renderFees(){
+ const month = document.getElementById("feeMonth").value;
+ const fees = db.fees.filter(f=>!month || f.month===month);
+
+ let total = 0, paid = 0;
+ fees.forEach(f=>{
+  total += Number(f.amount);
+  paid += Number(f.paid);
+ });
+
+ document.getElementById("feeSummary").innerHTML = `
+  <div class="item">
+   মোট বেতন: <b>${money(total)}</b><br>
+   জমা: <b>${money(paid)}</b><br>
+   বকেয়া: <b>${money(total-paid)}</b>
+  </div>
+ `;
+
+ document.getElementById("feeList").innerHTML = fees.map(f=>`
+  <div class="item">
+   <b>${esc(f.studentName)}</b><br>
+   মাস: ${esc(f.month)}<br>
+   মোট বেতন: ${money(f.amount)}<br>
+   জমা: ${money(f.paid)}<br>
+   বাকি: ${money(Number(f.amount)-Number(f.paid))}<br>
+   <button class="btn green" onclick="payFee('${f.id}')">বেতন জমা</button>
+   <button class="btn gold" onclick="printReceipt('${f.id}')">রশিদ</button>
+  </div>
+ `).join("") || "এই মাসে কোনো বেতন তৈরি হয়নি।";
+}
+
+function payFee(id){
+ const f = db.fees.find(x=>x.id===id);
+ if(!f) return;
+
+ const due = Number(f.amount)-Number(f.paid);
+ if(due<=0) return alert("এই বেতন সম্পূর্ণ পরিশোধ হয়েছে।");
+
+ const value = prompt("কত টাকা জমা হয়েছে? বাকি "+money(due));
+ if(value===null) return;
+
+ const amount = Number(value);
+ if(!Number.isFinite(amount) || amount<=0 || amount>due){
+  return alert("সঠিক টাকার পরিমাণ দিন।");
+ }
+
+ f.paid = Number(f.paid)+amount;
+ saveDB();
+ renderFees();
+ refreshAll();
+ alert("বেতন জমা হয়েছে।");
+}
+
+function printReceipt(id){
+ const f = db.fees.find(x=>x.id===id);
+ if(!f) return;
+
+ const due = Number(f.amount)-Number(f.paid);
+ const w = window.open("","_blank");
+ if(!w) return alert("রশিদ প্রিন্ট করতে ব্রাউজারের পপ-আপ অনুমতি দিন।");
+
+ w.document.write(`
+  <html><head><meta charset="UTF-8">
+  <title>Shourob Sir - রশিদ</title>
+  <style>
+   body{font-family:Arial,sans-serif;padding:25px}
+   .receipt{border:1px solid #333;padding:20px;max-width:500px;margin:auto}
+   h2{text-align:center}
+  </style></head><body>
+  <div class="receipt">
+   <h2>Shourob Sir</h2>
+   <h3>বেতন জমার রশিদ</h3>
+   শিক্ষার্থী: ${esc(f.studentName)}<br><br>
+   মাস: ${esc(f.month)}<br><br>
+   মোট বেতন: ${money(f.amount)}<br><br>
+   জমা: ${money(f.paid)}<br><br>
+   বকেয়া: ${money(due)}<br><br>
+   <hr>
+   Powered by Shourob Sir<br>
+   Developed by S S A Shourob
+  </div>
+  <script>window.onload=()=>window.print();<\/script>
+  </body></html>
+ `);
+ w.document.close();
+}
+
+function calculateFinalFee(){
+ const id = document.getElementById("finalStudent").value;
+ const last = document.getElementById("lastStudyDate").value;
+ const s = db.students.find(x=>x.id===id);
+
+ if(!s || !last) return alert("শিক্ষার্থী ও শেষ পড়ার তারিখ নির্বাচন করুন।");
+ if(last<s.admissionDate) return alert("শেষ পড়ার তারিখ ভর্তির তারিখের আগে হতে পারে না।");
+
+ let total = 0;
+ let cursor = new Date(s.admissionDate+"T12:00:00");
+ const end = new Date(last+"T12:00:00");
+
+ while(cursor<=end){
+  const y = cursor.getFullYear();
+  const m = cursor.getMonth();
+  const days = new Date(y,m+1,0).getDate();
+  const startDay = cursor.getDate();
+  const monthEnd = new Date(y,m+1,0);
+  const endDay = (end<monthEnd) ? end.getDate() : days;
+  const count = endDay-startDay+1;
+
+  if(count>0) total += Number(s.fee)*count/days;
+
+  cursor = new Date(y,m+1,1,12);
+ }
+
+ const paid = db.fees
+  .filter(f=>f.studentId===id)
+  .reduce((sum,f)=>sum+Number(f.paid||0),0);
+
+ const balance = total-paid;
+ const result = `
+  <div class="item">
+   <h3>চূড়ান্ত হিসাব</h3>
+   শিক্ষার্থী: ${esc(s.name)}<br>
+   ভর্তি: ${esc(s.admissionDate)}<br>
+   শেষ পড়ার তারিখ: ${esc(last)}<br>
+   মোট পড়ার দিন: ${Math.round((end-cursor)/(1000*60*60*24)) || "হিসাব দেখুন"}<br>
+   প্রাপ্য বেতন: ${money(total)}<br>
+   মোট জমা: ${money(paid)}<br>
+   ${balance>=0 ? "বকেয়া: "+money(balance) : "ফেরত: "+money(-balance)}
+   <br><button class="btn gold" onclick="window.print()">প্রিন্ট</button>
+  </div>
+ `;
+ document.getElementById("finalFeeResult").innerHTML = result;
+}
+
+function addHomework(){
+ const cls = document.getElementById("homeworkClass").value;
+ const date = document.getElementById("homeworkDate").value;
+ const subject = document.getElementById("homeworkSubject").value.trim();
+ const details = document.getElementById("homeworkDetails").value.trim();
+
+ if(!cls || !date || !subject || !details){
+  return alert("সব তথ্য পূরণ করুন।");
+ }
+
+ db.homework.push({
+  id:uid(),
+  className:cls,
+  date,
+  subject,
+  details,
+  completed:[]
+ });
+
+ saveDB();
+ document.getElementById("homeworkSubject").value="";
+ document.getElementById("homeworkDetails").value="";
+ renderHomework();
+ alert("হোমওয়ার্ক যোগ হয়েছে।");
+}
+
+function renderHomework(){
+ document.getElementById("homeworkList").innerHTML = db.homework.map(h=>`
+  <div class="item">
+   <b>${esc(h.subject)}</b><br>
+   ক্লাস: ${esc(h.className)}<br>
+   তারিখ: ${esc(h.date)}<br>
+   কাজ: ${esc(h.details)}<br>
+   সম্পন্ন: ${(h.completed||[]).length} জন<br>
+   <button class="btn green" onclick="toggleHomework('${h.id}')">সম্পন্ন শিক্ষার্থী</button>
+  </div>
+ `).join("") || "কোনো হোমওয়ার্ক নেই।";
+}
+
+function toggleHomework(id){
+ const h = db.homework.find(x=>x.id===id);
+ if(!h) return;
+
+ const students = db.students.filter(s=>s.active && s.className===h.className);
+ if(!students.length) return alert("এই ক্লাসে শিক্ষার্থী নেই।");
+
+ const names = students.map((s,i)=>(i+1)+". "+s.name).join("\n");
+ const answer = prompt("যে শিক্ষার্থীরা কাজ সম্পন্ন করেছে তাদের নম্বর কমা দিয়ে লিখুন:\n"+names);
+ if(answer===null) return;
+
+ const indexes = answer.split(",").map(x=>Number(x.trim())-1);
+ h.completed = students.filter((s,i)=>indexes.includes(i)).map(s=>s.id);
+
+ saveDB();
+ renderHomework();
+ alert("হোমওয়ার্কের তথ্য সংরক্ষণ হয়েছে।");
+  }function saveExam(){
+ const name=document.getElementById("examName").value.trim();
+ const date=document.getElementById("examDate").value;
+ const studentId=document.getElementById("examStudent").value;
+ const subject=document.getElementById("examSubject").value.trim();
+ const marks=Number(document.getElementById("examMarks").value);
+ const total=Number(document.getElementById("examTotal").value);
+
+ if(!name || !date || !studentId || !subject ||
+    !Number.isFinite(marks) || !Number.isFinite(total) ||
+    total<=0 || marks<0 || marks>total){
+  return alert("সঠিক পরীক্ষার তথ্য দিন।");
+ }
+
+ const student=db.students.find(s=>s.id===studentId);
+ db.exams.push({
+  id:uid(),name,date,studentId,
+  studentName:student.name,subject,marks,total
+ });
+
+ saveDB();
+ renderExams();
+ alert("পরীক্ষার ফলাফল সংরক্ষণ হয়েছে।");
+}
+
+function grade(marks,total){
+ const p=marks/total*100;
+ if(p>=80)return "A+";
+ if(p>=70)return "A";
+ if(p>=60)return "A-";
+ if(p>=50)return "B";
+ if(p>=40)return "C";
+ if(p>=33)return "D";
+ return "F";
+}
+
+function renderExams(){
+ document.getElementById("examList").innerHTML=db.exams.map(e=>`
+  <div class="item">
+   <b>${esc(e.studentName)}</b><br>
+   পরীক্ষা: ${esc(e.name)}<br>
+   বিষয়: ${esc(e.subject)}<br>
+   নম্বর: ${e.marks}/${e.total}<br>
+   গ্রেড: ${grade(e.marks,e.total)}<br>
+   <button class="btn gold" onclick="printMarksheet('${e.id}')">মার্কশিট</button>
+  </div>
+ `).join("") || "কোনো ফলাফল নেই।";
+}
+
+function printMarksheet(id){
+ const e=db.exams.find(x=>x.id===id);
+ if(!e)return;
+
+ const w=window.open("","_blank");
+ if(!w)return alert("পপ-আপ অনুমতি দিন।");
+
+ w.document.write(`
+  <html><head><meta charset="UTF-8">
+  <title>Shourob Sir Marksheet</title>
+  <style>body{font-family:Arial;padding:25px}.box{border:1px solid #333;padding:20px;max-width:500px;margin:auto}</style>
+  </head><body><div class="box">
+  <h2 style="text-align:center">Shourob Sir</h2>
+  <h3>পরীক্ষার মার্কশিট</h3>
+  শিক্ষার্থী: ${esc(e.studentName)}<br><br>
+  পরীক্ষা: ${esc(e.name)}<br><br>
+  তারিখ: ${esc(e.date)}<br><br>
+  বিষয়: ${esc(e.subject)}<br><br>
+  প্রাপ্ত নম্বর: ${e.marks}<br><br>
+  পূর্ণ নম্বর: ${e.total}<br><br>
+  গ্রেড: ${grade(e.marks,e.total)}<br><br>
+  <hr>Powered by Shourob Sir<br>Developed by S S A Shourob
+  </div><script>window.onload=()=>window.print();<\/script></body></html>
+ `);
+ w.document.close();
+}
+
+function makeStudentReport(){
+ const id=document.getElementById("reportStudent").value;
+ const s=db.students.find(x=>x.id===id);
+ if(!s)return alert("শিক্ষার্থী নির্বাচন করুন।");
+
+ const attendance=db.attendance.filter(a=>a.studentId===id);
+ const present=attendance.filter(a=>a.status==="present").length;
+ const absent=attendance.filter(a=>a.status==="absent").length;
+ const exams=db.exams.filter(e=>e.studentId===id);
+ const homework=db.homework.filter(h=>h.className===s.className);
+ const completed=homework.filter(h=>(h.completed||[]).includes(id)).length;
+
+ document.getElementById("studentReport").innerHTML=`
+  <div class="item">
+   <h3>${esc(s.name)} - শিক্ষার্থী রিপোর্ট</h3>
+   ক্লাস: ${esc(s.className||"-")}<br>
+   ভর্তি: ${esc(s.admissionDate)}<br>
+   উপস্থিত: ${present} দিন<br>
+   অনুপস্থিত: ${absent} দিন<br>
+   হোমওয়ার্ক সম্পন্ন: ${completed}/${homework.length}<br>
+   পরীক্ষার সংখ্যা: ${exams.length}<br>
+   ${exams.map(e=>`${esc(e.subject)}: ${e.marks}/${e.total} (${grade(e.marks,e.total)})`).join("<br>")}
+   <br><button class="btn gold" onclick="window.print()">রিপোর্ট প্রিন্ট</button>
+  </div>
+ `;
+}
+
+function makeMonthlyReport(){
+ const month=document.getElementById("reportMonth").value;
+ if(!month)return alert("মাস নির্বাচন করুন।");
+
+ const fees=db.fees.filter(f=>f.month===month);
+ const total=fees.reduce((a,f)=>a+Number(f.amount),0);
+ const paid=fees.reduce((a,f)=>a+Number(f.paid),0);
+ const attendance=db.attendance.filter(a=>a.date.startsWith(month));
+
+ document.getElementById("monthlyReport").innerHTML=`
+  <div class="item">
+   <h3>${esc(month)} মাসের রিপোর্ট</h3>
+   শিক্ষার্থী: ${db.students.filter(s=>s.active).length} জন<br>
+   মোট বেতন: ${money(total)}<br>
+   জমা: ${money(paid)}<br>
+   বকেয়া: ${money(total-paid)}<br>
+   উপস্থিতির রেকর্ড: ${attendance.length}<br>
+   <button class="btn gold" onclick="window.print()">প্রিন্ট</button>
+  </div>
+ `;
+}
+
+function exportBackup(){
+ const data=JSON.stringify(db,null,2);
+ const blob=new Blob([data],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="Shourob_Sir_Backup_"+today()+".json";
  a.click();
- URL.revokeObjectURL(a.href);
+ URL.revokeObjectURL(url);
 }
-$("restoreFile").addEventListener("change",e=>{
- let f=e.target.files[0];if(!f)return;
- let r=new FileReader();
- r.onload=()=>{
- try{
- let d=JSON.parse(r.result);
- if(!Array.isArray(d.students)||!Array.isArray(d.payments)||!Array.isArray(d.accounts))throw Error();
- if(!confirm("বর্তমান ডাটা বদলে ব্যাকআপ ফিরিয়ে আনবেন?"))return;
- data=d;persist();alert("ব্যাকআপ ফিরিয়ে আনা হয়েছে");
- }catch(err){alert("সঠিক ব্যাকআপ ফাইল নয়");}
+
+function restoreBackup(){
+ const file=document.getElementById("restoreFile").files[0];
+ if(!file)return alert("আগে ব্যাকআপ ফাইল নির্বাচন করুন।");
+
+ const reader=new FileReader();
+ reader.onload=function(){
+  try{
+   const data=JSON.parse(reader.result);
+   const required=["students","teachers","classes","subjects","attendance","fees","homework","exams","settings"];
+   if(!data || !required.every(k=>k in data) ||
+      !Array.isArray(data.students) || !Array.isArray(data.fees)){
+    throw new Error("ভুল ব্যাকআপ ফাইল");
+   }
+   if(!confirm("বর্তমান ডেটা বদলে ব্যাকআপের ডেটা ফিরিয়ে আনবেন?"))return;
+   db=data;
+   saveDB();
+   loadSettings();
+   refreshAll();
+   alert("ব্যাকআপ ফিরিয়ে আনা হয়েছে।");
+  }catch(e){
+   alert("ব্যাকআপ ফাইল সঠিক নয়।");
+  }
  };
- r.readAsText(f);
-});
-function renderAll(){
- totals();renderStudents();renderAttendance();renderFeeOptions();renderFees();renderAccounts();
+ reader.readAsText(file);
 }
-$("sdate").value=today();
-$("attendanceDate").value=today();
-$("feeMonth").value=monthNow();
-$("reportMonth").value=monthNow();
-$("accountDate").value=today();
-$("institute").value=data.settings?.institute||"";
-$("teacher").value=data.settings?.teacher||"";
-$("contact").value=data.settings?.contact||"";
-renderAll();
+
+function renderDashboard(){
+ document.getElementById("totalStudents").textContent=db.students.filter(s=>s.active).length;
+ document.getElementById("totalTeachers").textContent=db.teachers.length;
+
+ document.getElementById("todayPresent").textContent=
+  db.attendance.filter(a=>a.date===today() && a.status==="present").length;
+
+ const due=db.fees.reduce((sum,f)=>sum+Number(f.amount)-Number(f.paid),0);
+ document.getElementById("totalDue").textContent=money(due);
+
+ const notices=[];
+ if(due>0)notices.push("বকেয়া বেতন রয়েছে: "+money(due));
+ document.getElementById("reminders").innerHTML=notices.join("<br>") || "কোনো নোটিশ নেই।";
+}
+
+function refreshSelects(){
+ const active=db.students.filter(s=>s.active);
+ ["finalStudent","examStudent","reportStudent"].forEach(id=>{
+  const el=document.getElementById(id);
+  const old=el.value;
+  el.innerHTML='<option value="">শিক্ষার্থী নির্বাচন করুন</option>'+
+   active.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join("");
+  if(active.some(s=>s.id===old))el.value=old;
+ });
+}
+
+function refreshAll(){
+ renderDashboard();
+ renderStudents();
+ renderTeachers();
+ renderLists();
+ renderFees();
+ renderHomework();
+ renderExams();
+ refreshSelects();
+}
+
+document.getElementById("admissionDate").value=today();
+document.getElementById("attendanceDate").value=today();
+document.getElementById("homeworkDate").value=today();
+document.getElementById("examDate").value=today();
+document.getElementById("lastStudyDate").value=today();
+
+const currentMonth=today().slice(0,7);
+document.getElementById("feeMonth").value=currentMonth;
+document.getElementById("reportMonth").value=currentMonth;
+
+loadSettings();
+refreshAll();
+
 </script>
 </body>
 </html>
